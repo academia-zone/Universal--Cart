@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Help & Support</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">Universal<span>Cart</span></a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="container bottom-nav-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="category.html">Categories</a></li>
+                    <li><a href="offers.html">Deals</a></li>
+                </ul>
+                <div class="user-actions">
+                    <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge"
+                            id="wishlist-badge">0</span></a>
+                    <a href="checkout.html" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="badge"
+                            id="cart-badge">0</span></a>
+                    <a href="account.html" class="nav-icon"><i class="fas fa-user"></i> Account</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="support-hero">
+            <div class="container">
+                <h1>Hello, how can we help you?</h1>
+                <div class="support-search">
+                    <input type="text" placeholder="Search for answers, orders, policies...">
+                    <button type="button">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOPICS OVERLAY -->
+        <div class="container support-topics">
+            <div class="topic-card" onclick="window.location.href='account.html'">
+                <div class="topic-icon"><i class="fas fa-box-open"></i></div>
+                <h3>Track Order</h3>
+                <p>Check status of your recent orders</p>
+            </div>
+            <div class="topic-card" onclick="window.location.href='account.html'">
+                <div class="topic-icon"><i class="fas fa-undo"></i></div>
+                <h3>Returns & Refunds</h3>
+                <p>Return policies and refund status</p>
+            </div>
+            <div class="topic-card"
+                onclick="document.getElementById('ticket-section').scrollIntoView({behavior: 'smooth'})">
+                <div class="topic-icon"><i class="fas fa-headset"></i></div>
+                <h3>Contact Us</h3>
+                <p>Raise a ticket or chat with us</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h3>Payment Issues</h3>
+                <p>Failed transactions and EMI details</p>
+            </div>
+        </div>
+
+        <!-- FAQs -->
+        <section class="section">
+            <div class="container faq-section">
+                <h2 class="section-title text-center mb-5">Frequently Asked Questions</h2>
+
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            What is the return policy?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Most items can be returned within 7 to 15 days of delivery. Electronics and mobile phones
+                                typically have a 7-day replacement policy. Fashion and lifestyle products usually have a
+                                15-day return policy. Products must be unused and in original packaging.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            How long does it take for a refund?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Once the returned item is picked up and verified, refunds to credit/debit cards or bank
+                                accounts take 3-5 business days. Wallet refunds are usually instantaneous.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Do you deliver on weekends?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, our delivery partners operate on Saturdays and Sundays in most major cities. You
+                                will receive an SMS Notification on the day of delivery.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Can I change my delivery address after placing an order?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can change the delivery address only if the order has not been shipped yet. Go to 'My
+                                Orders', select the order, and click 'Update Address'.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RAISE A TICKET -->
+        <section class="section" style="background: var(--background);" id="ticket-section">
+            <div class="container">
+                <h2 class="section-title text-center mb-5">Still need help?</h2>
+
+                <div class="ticket-form-card">
+                    <h3 class="mb-4 text-center">Raise a Support Ticket</h3>
+                    <form onsubmit="event.preventDefault(); submitTicket();">
+                        <div class="form-group mb-3">
+                            <label>Email Address *</label>
+                            <input type="email" required placeholder="To receive updates">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Order ID (Optional)</label>
+                            <input type="text" placeholder="e.g. #UC2026...">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Issue Type *</label>
+                            <select required>
+                                <option value="">Select an issue</option>
+                                <option>Order Delivery Delay</option>
+                                <option>Received Damaged Product</option>
+                                <option>Payment Deducted but Order Failed</option>
+                                <option>Account/Login Issue</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label>Description *</label>
+                            <textarea rows="4" required
+                                placeholder="Please provide details about your issue..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Submit Ticket</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING LIVE CHAT MOCKUP -->
+    <div id="chat-widget" style="position: fixed; bottom: 85px; right: 20px; z-index: 999; display: none;">
+        <div
+            style="width: 300px; background: var(--white); border-radius: var(--border-radius-md); box-shadow: 0 5px 25px rgba(0,0,0,0.2); overflow: hidden; border: 1px solid var(--gray-light);">
+            <div
+                style="background: var(--primary); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-weight: 600;">UniversalCart Support</div>
+                <i class="fas fa-times" style="cursor: pointer;"
+                    onclick="document.getElementById('chat-widget').style.display='none'"></i>
+            </div>
+            <div
+                style="height: 250px; background: var(--background); padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                <div
+                    style="background: var(--gray-light); padding: 10px; border-radius: 10px 10px 10px 0; align-self: flex-start; max-width: 80%; font-size: 14px; color: #333;">
+                    Hi there! 👋 How can I help you today?
+                </div>
+            </div>
+            <div
+                style="padding: 10px; border-top: 1px solid var(--gray-light); display: flex; gap: 10px; background: var(--white);">
+                <input type="text" placeholder="Type a message..."
+                    style="flex: 1; border: none; outline: none; font-size: 14px;">
+                <button style="border: none; background: none; color: var(--primary); font-size: 18px; cursor: pointer;"
+                    onclick="window.showToast('We will reply shortly!', 'info')"><i
+                        class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <button id="live-chat-toggle" class="floating-btn" style="bottom: 20px; right: 20px;" aria-label="Live Chat"
+        onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+    <button id="back-to-top" class="floating-btn" style="bottom: 20px; right: 80px;" aria-label="Back to Top"><i
+            class="fas fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="core.js"></script>
+    <script src="support.js"></script>
+</body>
+
+</html>

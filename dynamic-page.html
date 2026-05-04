@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Loading...</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-color, #FF6B35) 0%, #2C3E50 100%);
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 50px;
+        }
+        .page-hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .page-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            min-height: 400px;
+            line-height: 1.8;
+        }
+        .not-found { text-align: center; padding: 100px; }
+    </style>
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <div id="page-content-area">
+        <div class="page-hero">
+            <h1 id="hero-title">Loading Page...</h1>
+        </div>
+        <div class="page-container" id="main-content">
+            <!-- Content will be injected here -->
+        </div>
+    </div>
+
+    <footer id="main-footer"></footer>
+
+    <script src="data.js"></script>
+    <script src="core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('page');
+            const dynamicPages = JSON.parse(localStorage.getItem('universal_pages')) || [];
+            
+            const page = dynamicPages.find(p => p.slug === slug);
+
+            if (page) {
+                document.title = `${page.title} - UniversalCart`;
+                const hero = document.querySelector('.page-hero');
+                const container = document.getElementById('main-content');
+                
+                document.getElementById('hero-title').innerText = page.heroTitle || page.title;
+                document.getElementById('main-content').innerHTML = page.content || '<p>No content provided.</p>';
+
+                // Template Styles
+                if (page.template === 'landing') {
+                    hero.style.padding = '180px 20px';
+                    hero.style.borderRadius = '0';
+                    container.style.marginTop = '-80px';
+                    container.style.position = 'relative';
+                    container.style.zIndex = '10';
+                } else if (page.template === 'announcement') {
+                    hero.style.background = 'linear-gradient(135deg, #ef4444 0%, #7f1d1d 100%)';
+                    container.style.borderLeft = '10px solid #ef4444';
+                }
+            } else {
+                document.getElementById('page-content-area').innerHTML = `
+                    <div class="not-found">
+                        <i class="fas fa-exclamation-circle fa-5x" style="color: #cbd5e1; margin-bottom: 20px;"></i>
+                        <h1>404 - Page Not Found</h1>
+                        <p>The page you are looking for does not exist or has been moved.</p>
+                        <a href="index.html" class="btn btn-primary" style="display: inline-block; margin-top: 20px; padding: 10px 25px; background: var(--primary-color); color: white; text-decoration: none; border-radius: 8px;">Back to Home</a>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

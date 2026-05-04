@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Insights & Blog</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">Universal<span>Cart</span></a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="container bottom-nav-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="category.html">Categories</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                </ul>
+                <div class="user-actions">
+                    <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge"
+                            id="wishlist-badge">0</span></a>
+                    <a href="checkout.html" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="badge"
+                            id="cart-badge">0</span></a>
+                    <a href="account.html" class="nav-icon"><i class="fas fa-user"></i> Account</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="blog-hero">
+            <div class="container">
+                <h1>UniversalCart Insights</h1>
+                <p>Trending products, styling tips, and top tech updates.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container blog-layout">
+
+                <!-- MAIN CONTENT -->
+                <div class="blog-main">
+
+                    <!-- Post 1 -->
+                    <article class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800"
+                            class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="fas fa-user"></i> Admin</span>
+                                <span><i class="fas fa-calendar-alt"></i> March 12, 2026</span>
+                                <span><i class="fas fa-comments"></i> 14 Comments</span>
+                            </div>
+                            <h2 class="blog-title"><a href="#">Top 10 Office Essentials for Maximized Productivity in
+                                    2026</a></h2>
+                            <p class="blog-excerpt">Discover the latest ergonomic setups, smart gadgets, and aesthetic
+                                office supplies that can completely transform how you work from home or at the office.
+                                From adjustable desks to premium mechanical keyboards, here is our top 10 list.</p>
+                            <a href="#" class="read-more">Read Full Article <i class="fas fa-angle-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Post 2 -->
+                    <article class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800"
+                            class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="fas fa-user"></i> Fashion Editor</span>
+                                <span><i class="fas fa-calendar-alt"></i> March 08, 2026</span>
+                                <span><i class="fas fa-comments"></i> 32 Comments</span>
+                            </div>
+                            <h2 class="blog-title"><a href="#">Spring/Summer Wardrobe Refresh: What's Trending?</a></h2>
+                            <p class="blog-excerpt">The transition from winter to spring brings a fresh palette of
+                                colors and breezy silhouettes. We dive deep into the latest collections to highlight the
+                                must-have pieces for men and women this season.</p>
+                            <a href="#" class="read-more">Read Full Article <i class="fas fa-angle-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Post 3 -->
+                    <article class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800"
+                            class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="fas fa-user"></i> Tech Guru</span>
+                                <span><i class="fas fa-calendar-alt"></i> March 01, 2026</span>
+                                <span><i class="fas fa-comments"></i> 27 Comments</span>
+                            </div>
+                            <h2 class="blog-title"><a href="#">Are Premium Running Shoes Worth The Price Tag?</a></h2>
+                            <p class="blog-excerpt">Is the extra foam and carbon plate actually helping your PR, or is
+                                it just marketing hype? We tested the top 5 premium running shoes of the year to give
+                                you an honest breakdown of their performance, durability, and value.</p>
+                            <a href="#" class="read-more">Read Full Article <i class="fas fa-angle-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Pagination -->
+                    <div style="display: flex; justify-content: center; margin-top: 40px; gap: 10px;">
+                        <button class="btn btn-primary">1</button>
+                        <button class="btn btn-outline">2</button>
+                        <button class="btn btn-outline">3</button>
+                        <button class="btn btn-outline">Next <i class="fas fa-angle-right"></i></button>
+                    </div>
+
+                </div>
+
+                <!-- SIDEBAR -->
+                <aside class="blog-sidebar">
+
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Search Blog</h3>
+                        <form style="display:flex; gap:10px"
+                            onsubmit="event.preventDefault(); window.showToast('Searching blog...','info')">
+                            <input type="text" placeholder="Keywords..." class="form-control" style="flex:1" required>
+                            <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Recent Posts</h3>
+
+                        <div class="recent-post-item">
+                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=100"
+                                class="recent-post-img">
+                            <div class="recent-post-info">
+                                <h4><a href="#" style="color:var(--text)">Top 10 Office Essentials for 2026</a></h4>
+                                <p>Mar 12, 2026</p>
+                            </div>
+                        </div>
+                        <div class="recent-post-item">
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=100"
+                                class="recent-post-img">
+                            <div class="recent-post-info">
+                                <h4><a href="#" style="color:var(--text)">Spring/Summer Wardrobe Refresh</a></h4>
+                                <p>Mar 08, 2026</p>
+                            </div>
+                        </div>
+                        <div class="recent-post-item">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=100"
+                                class="recent-post-img">
+                            <div class="recent-post-info">
+                                <h4><a href="#" style="color:var(--text)">Premium Running Shoes Value</a></h4>
+                                <p>Mar 01, 2026</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Categories</h3>
+                        <ul style="list-style:none; padding:0; margin:0; line-height:2.5;">
+                            <li><a href="#"
+                                    style="color:var(--gray-dark); display:block; border-bottom:1px dashed var(--gray-light)">Technology
+                                    (18)</a></li>
+                            <li><a href="#"
+                                    style="color:var(--gray-dark); display:block; border-bottom:1px dashed var(--gray-light)">Fashion
+                                    (24)</a></li>
+                            <li><a href="#"
+                                    style="color:var(--gray-dark); display:block; border-bottom:1px dashed var(--gray-light)">Lifestyle
+                                    (12)</a></li>
+                            <li><a href="#"
+                                    style="color:var(--gray-dark); display:block; border-bottom:1px dashed var(--gray-light)">Health
+                                    & Fitness (8)</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Tags</h3>
+                        <div class="tag-cloud">
+                            <a href="#">Laptop</a>
+                            <a href="#">Shoes</a>
+                            <a href="#">Summer</a>
+                            <a href="#">Gadgets</a>
+                            <a href="#">Office</a>
+                            <a href="#">Deals</a>
+                            <a href="#">Trending</a>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING ELEMENTS -->
+    <button id="back-to-top" class="floating-btn" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="core.js"></script>
+    <script>
+        // Inline script to handle simple blog actions
+        document.querySelectorAll('.read-more').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.showToast('Redirecting to full article...', 'info');
+            });
+        });
+    </script>
+</body>
+
+</html>

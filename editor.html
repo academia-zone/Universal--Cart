@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Product Editor (Hidden)</title>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+    <div class="editor-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Universal<span>Editor</span></h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" data-tab="products"><i class="fas fa-box"></i> Products</li>
+                    <li data-tab="pages"><i class="fas fa-file-alt"></i> Pages</li>
+                    <li data-tab="content"><i class="fas fa-edit"></i> Site Content</li>
+                    <li data-tab="tools"><i class="fas fa-tools"></i> Global Tools</li>
+                    <li data-tab="settings"><i class="fas fa-cog"></i> Site Settings</li>
+                    <li id="logout-btn" style="margin-top: auto; color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Dashboard</h1>
+                <div class="actions">
+                    <button class="btn btn-primary" id="add-product-btn"><i class="fas fa-plus"></i> Add Product</button>
+                    <button class="btn btn-secondary" id="save-all-btn"><i class="fas fa-save"></i> Save All Changes</button>
+                </div>
+            </header>
+
+            <div class="tab-content active" id="products-tab">
+                <div class="search-bar">
+                    <input type="text" id="search-product" placeholder="Search products...">
+                </div>
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="pages-tab">
+                <div class="settings-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Manage Dynamic Pages</h3>
+                        <button class="btn btn-primary btn-sm" id="add-page-btn"><i class="fas fa-plus"></i> New Page</button>
+                    </div>
+                    <div class="pages-list" id="pages-list">
+                        <!-- Pages will be listed here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="content-tab">
+                <div class="settings-card">
+                    <h3>Homepage Hero Section</h3>
+                    <div class="form-group">
+                        <label>Hero Title</label>
+                        <input type="text" id="hero-title" placeholder="Welcome to UniversalCart">
+                    </div>
+                    <div class="form-group">
+                        <label>Hero Description</label>
+                        <textarea id="hero-desc" rows="2" placeholder="Jo chahiye, woh milega"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Hero Image</label>
+                        <div class="upload-group">
+                            <input type="text" id="hero-image" placeholder="Link (or upload ->)">
+                            <input type="file" id="hero-image-file" accept="image/*" class="file-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Hero Video (MP4)</label>
+                        <div class="upload-group">
+                            <input type="text" id="hero-video" placeholder="Link (or upload ->)">
+                            <input type="file" id="hero-video-file" accept="video/mp4" class="file-input">
+                        </div>
+                    </div>
+                    <div id="hero-preview" style="margin-top: 15px; border: 1px dashed var(--border); border-radius: 8px; overflow: hidden; display: none;">
+                        <p style="padding: 10px; font-size: 12px; color: var(--text-light); text-align: center;">Live Preview</p>
+                        <img id="preview-img" style="width: 100%; display: none;">
+                        <video id="preview-vid" autoplay muted loop style="width: 100%; display: none;"></video>
+                    </div>
+                    <button class="btn btn-secondary" id="save-content-btn" style="margin-top: 15px;">Update Homepage Content</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tools-tab">
+                <div class="settings-card">
+                    <h3>Global Search & Replace</h3>
+                    <p style="font-size: 13px; color: var(--text-light); margin-bottom: 15px;">Search for a word across all products and content, and replace it instantly.</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Find Word</label>
+                            <input type="text" id="find-word" placeholder="e.g. UniversalCart">
+                        </div>
+                        <div class="form-group">
+                            <label>Replace With</label>
+                            <input type="text" id="replace-word" placeholder="e.g. MyStore">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="global-replace-btn">Apply Everywhere</button>
+                </div>
+
+                <div class="settings-card" style="margin-top: 20px;">
+                    <h3>Deployment & Export</h3>
+                    <p style="font-size: 13px; color: var(--text-light); margin-bottom: 15px;">To make your changes permanent and visible to everyone on your live website:</p>
+                    <ol style="font-size: 13px; color: var(--text-light); margin-left: 20px; margin-bottom: 15px;">
+                        <li>Click <b>Export data.js</b> below.</li>
+                        <li>Replace the old <code>data.js</code> file in your project folder with this new one.</li>
+                        <li>Upload all project files (including the new <code>data.js</code>) to your hosting.</li>
+                    </ol>
+                    <div class="form-row">
+                        <button class="btn btn-secondary" id="export-data-btn"><i class="fas fa-download"></i> Export data.js</button>
+                        <button class="btn btn-secondary" id="export-json-btn"><i class="fas fa-file-code"></i> Export JSON</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="settings-tab">
+                <div class="settings-card">
+                    <h3>Theme Settings</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Primary Color</label>
+                            <input type="color" id="primary-color" value="#FF6B35">
+                        </div>
+                        <div class="form-group">
+                            <label>Secondary Color</label>
+                            <input type="color" id="secondary-color" value="#2C3E50">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Background Color</label>
+                            <input type="color" id="bg-color" value="#F8F9FA">
+                        </div>
+                        <div class="form-group">
+                            <label>Text Color</label>
+                            <input type="color" id="text-color" value="#333333">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="save-settings-btn">Apply Settings</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit/Add Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Edit Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="prod-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name (English)</label>
+                        <input type="text" id="prod-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="prod-category" list="category-list" required>
+                        <datalist id="category-list">
+                            <option value="Electronics & Gadgets">
+                            <option value="Fashion & Lifestyle">
+                            <option value="Beauty & Personal Care">
+                            <option value="Home & Kitchen">
+                            <option value="Education & Books">
+                            <option value="Health & Medical">
+                            <option value="Special & Seasonal">
+                        </datalist>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (Rs.)</label>
+                        <input type="number" id="prod-price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Original Price (Rs.)</label>
+                        <input type="number" id="prod-original-price">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="prod-description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Image URLs (one per line) or Upload</label>
+                    <div class="upload-group">
+                        <textarea id="prod-images" rows="3" placeholder="Enter image URLs here..."></textarea>
+                        <input type="file" id="prod-image-file" accept="image/*" class="file-input">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" id="prod-stock">
+                    </div>
+                    <div class="form-group">
+                        <label>Brand</label>
+                        <input type="text" id="prod-brand">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page Modal -->
+    <div class="modal" id="page-modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-page-modal">&times;</span>
+            <h2 id="page-modal-title">Add New Page</h2>
+            <form id="page-form">
+                <input type="hidden" id="page-id">
+                <div class="form-group">
+                    <label>Page Title</label>
+                    <input type="text" id="page-title" placeholder="e.g. About Us" required>
+                </div>
+                <div class="form-group">
+                    <label>Page URL Slug</label>
+                    <input type="text" id="page-slug" placeholder="e.g. about-us" required>
+                </div>
+                <div class="form-group">
+                    <label>Page Template</label>
+                    <select id="page-template" class="form-control" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);">
+                        <option value="standard">Standard Article</option>
+                        <option value="landing">Landing Page (Large Hero)</option>
+                        <option value="announcement">Announcement / Notice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Hero Title</label>
+                    <input type="text" id="page-hero-title" placeholder="Welcome to our story">
+                </div>
+                <div class="form-group">
+                    <label>Main Content (HTML supported)</label>
+                    <textarea id="page-content" rows="10" placeholder="<p>Write your content here...</p>"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Save Page</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ensure we load the global data script to access products if needed, but we'll use localStorage primarily -->
+    <script src="data.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Categories</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">Universal<span>Cart</span></a>
+            </div>
+
+            <div class="search-container">
+                <form id="search-form" class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search products, brands..." required>
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="container bottom-nav-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">All Categories</a></li>
+                    <li><a href="offers.html">Deals</a></li>
+                </ul>
+                <div class="user-actions">
+                    <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge"
+                            id="wishlist-badge">0</span></a>
+                    <a href="checkout.html" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="badge"
+                            id="cart-badge">0</span></a>
+                    <a href="account.html" class="nav-icon"><i class="fas fa-user"></i> Account</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="category-header">
+            <div class="container">
+                <h1 id="cat-page-title">All Products</h1>
+                <p id="cat-page-desc">Browse our expansive catalog and find what you need.</p>
+                <div class="subcat-chips" id="cat-chips">
+                    <div class="chip active" onclick="window.location.href='category.html?cat=All'">All</div>
+                    <div class="chip" onclick="window.location.href='category.html?cat=Electronics'">Electronics</div>
+                    <div class="chip" onclick="window.location.href='category.html?cat=Fashion'">Fashion</div>
+                    <div class="chip" onclick="window.location.href='category.html?cat=Home'">Home</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container category-layout">
+
+                <!-- FILTER SIDEBAR -->
+                <aside class="filter-sidebar">
+                    <div class="filter-header">
+                        <h3>Filters</h3>
+                        <div class="clear-filters" onclick="resetFilters()">Clear All</div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">Price Range</div>
+                        <div class="price-range-wrapper">
+                            <input type="range" id="price-slider" min="0" max="150000" value="150000"
+                                oninput="updatePriceFilter(this.value)" style="width:100%">
+                            <div class="price-inputs">
+                                <span>Rs. 0</span>
+                                <span>-</span>
+                                <input type="number" id="price-max-input" value="150000" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">Brands</div>
+                        <div class="filter-options" id="filter-brands">
+                            <!-- JS Generated -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">Ratings</div>
+                        <div class="filter-options">
+                            <label><input type="radio" name="rating-filter" value="4" onchange="applyFilters()"> 4★ &
+                                Above</label>
+                            <label><input type="radio" name="rating-filter" value="3" onchange="applyFilters()"> 3★ &
+                                Above</label>
+                            <label><input type="radio" name="rating-filter" value="0" onchange="applyFilters()" checked>
+                                All Ratings</label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- MAIN PRODUCT GRID -->
+                <div class="category-main">
+                    <div class="toolbar">
+                        <div class="results-count">
+                            Showing <span id="results-count">0</span> matching results <span
+                                id="search-query-display"></span>
+                        </div>
+                        <div class="sort-controls">
+                            <select id="sort-dropdown" onchange="applyFilters()">
+                                <option value="pop">Popularity</option>
+                                <option value="low">Price: Low to High</option>
+                                <option value="high">Price: High to Low</option>
+                                <option value="new">Newest First</option>
+                            </select>
+                            <div class="view-toggles">
+                                <button class="view-btn active" onclick="swapView('grid', this)"><i
+                                        class="fas fa-th"></i></button>
+                                <button class="view-btn" onclick="swapView('list', this)"><i
+                                        class="fas fa-list"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-grid" id="cat-product-grid">
+                        <!-- JS injected products -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div style="display: flex; justify-content: center; margin-top: 40px; gap: 10px;">
+                        <button class="btn btn-outline">Prev</button>
+                        <button class="btn btn-primary">1</button>
+                        <button class="btn btn-outline">2</button>
+                        <button class="btn btn-outline">Next</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING ELEMENTS -->
+    <button id="back-to-top" class="floating-btn" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="core.js"></script>
+    <script src="category.js"></script>
+</body>
+
+</html>

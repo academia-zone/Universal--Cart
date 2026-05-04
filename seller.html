@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Seller Portal</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+    <!-- HEADER (Simplified for Seller) -->
+    <header class="navbar" id="navbar" style="position: sticky; top:0; z-index:1000;">
+        <div class="container nav-container" style="justify-content: space-between;">
+            <div class="logo">
+                <a href="index.html">Universal<span>Cart</span> <small
+                        style="font-size:12px; color:var(--gray-dark)">Seller Hub</small></a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SELLER VIEWS CONTAINER -->
+    <div id="seller-app-root">
+
+        <!-- REGISTRATION / LOGIN VIEW -->
+        <div class="container seller-login-container" id="view-login">
+            <div class="text-center mb-4">
+                <h2>Become a Seller</h2>
+                <p>Start selling to millions of customers across India</p>
+            </div>
+
+            <div class="auth-card">
+                <form id="seller-reg-form" onsubmit="event.preventDefault(); loginSeller();">
+                    <div class="form-group">
+                        <label>Business / Shop Name *</label>
+                        <input type="text" required placeholder="e.g. My Electronics Store">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Owner Name *</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Email Address *</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>GST Number *</label>
+                        <input type="text" required placeholder="15 Digit GSTIN">
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Create Password *</label>
+                        <input type="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"
+                        style="height: 50px; font-size: 16px;">Register & Start Selling</button>
+
+                    <div class="text-center mt-3">
+                        <a href="javascript:void(0)" style="color: var(--primary);"
+                            onclick="window.showToast('Login functionality is coming soon.', 'info')">Already a seller?
+                            Login here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- DASHBOARD VIEW (Hidden by default) -->
+        <div class="seller-layout" id="view-dashboard" style="display: none;">
+
+            <!-- Sidebar -->
+            <aside class="seller-sidebar">
+                <div class="sidebar-header">
+                    <h4 style="margin:0;">My Electronics Store</h4>
+                    <p style="font-size:12px; margin:0; opacity:0.7;">Seller ID: UC-SLR-8890</p>
+                </div>
+                <ul class="sidebar-nav">
+                    <li><a href="#" class="active" onclick="switchSellerTab(event, 'dash')"><i class="fas fa-home"></i>
+                            Dashboard Home</a></li>
+                    <li><a href="#" onclick="switchSellerTab(event, 'products')"><i class="fas fa-box"></i> Products</a>
+                    </li>
+                    <li><a href="#" onclick="switchSellerTab(event, 'orders')"><i class="fas fa-shopping-bag"></i>
+                            Orders</a></li>
+                    <li><a href="#" onclick="switchSellerTab(event, 'earnings')"><i class="fas fa-wallet"></i>
+                            Earnings</a></li>
+                    <li><a href="#" onclick="logoutSeller()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="seller-main">
+
+                <!-- Tab: Dashboard -->
+                <div id="tab-dash" class="seller-tab-content">
+                    <div class="dashboard-header">
+                        <h2>Welcome back, Partner!</h2>
+                        <button class="btn btn-primary" onclick="switchSellerTab(event, 'products')"><i
+                                class="fas fa-plus"></i> Add New Product</button>
+                    </div>
+
+                    <div class="stat-cards-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                            <div>
+                                <div class="stat-value">124</div>
+                                <div class="stat-label">Today's Orders</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                            <div>
+                                <div class="stat-value">Rs. 45,890</div>
+                                <div class="stat-label">Total Earnings</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+                            <div>
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Low Stock Alerts</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-star"></i></div>
+                            <div>
+                                <div class="stat-value">4.6</div>
+                                <div class="stat-label">Seller Rating</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-3">Recent Orders</h3>
+                    <div class="seller-table-card">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#UC2026110</td>
+                                    <td>Rahul Sharma</td>
+                                    <td>Samsung Galaxy M32</td>
+                                    <td>Rs. 16,499</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#UC2026095</td>
+                                    <td>Neha Gupta</td>
+                                    <td>boAt Rockerz 450</td>
+                                    <td>Rs. 1,499</td>
+                                    <td><span class="status-badge status-shipped">Shipped</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#UC2026002</td>
+                                    <td>Amit Kumar</td>
+                                    <td>Dell Inspiron 15</td>
+                                    <td>Rs. 52,990</td>
+                                    <td><span class="status-badge status-delivered">Delivered</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab: Products -->
+                <div id="tab-products" class="seller-tab-content" style="display: none;">
+                    <div class="dashboard-header">
+                        <h2>Manage Products</h2>
+                    </div>
+
+                    <div class="form-card mb-4" id="add-product-form-container">
+                        <h4>Add New Product</h4>
+                        <hr>
+                        <form onsubmit="event.preventDefault(); simulateAddProduct();">
+                            <div class="form-row">
+                                <div class="form-group" style="flex:2">
+                                    <label>Product Name</label>
+                                    <input type="text" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select required>
+                                        <option>Electronics</option>
+                                        <option>Fashion</option>
+                                        <option>Home</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>MRP (Rs. )</label>
+                                    <input type="number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Selling Price (Rs. )</label>
+                                    <input type="number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Stock Quantity</label>
+                                    <input type="number" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Product Description</label>
+                                    <textarea rows="4" required></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit for Approval</button>
+                        </form>
+                    </div>
+
+                    <h4 class="mb-3">Active Listings</h4>
+                    <div class="seller-table-card">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product Name</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=50"
+                                            style="border-radius:4px"></td>
+                                    <td>Samsung Galaxy Ultra 5G</td>
+                                    <td>Rs. 104,999</td>
+                                    <td>22</td>
+                                    <td><a href="#" style="color:var(--primary)">Edit</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab: Orders / Earnings Placeholders -->
+                <div id="tab-orders" class="seller-tab-content" style="display: none;">
+                    <h2>Manage Orders</h2>
+                    <p>View and process your incoming orders here.</p>
+                </div>
+                <div id="tab-earnings" class="seller-tab-content" style="display: none;">
+                    <h2>Earnings Overview</h2>
+                    <p>Track your payouts from UniversalCart.</p>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="core.js"></script>
+    <script src="seller.js"></script>
+</body>
+
+</html>

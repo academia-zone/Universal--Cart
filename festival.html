@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Festival Mega Sale</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">Universal<span>Cart</span></a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div
+            style="background:var(--accent); color:var(--white); text-align:center; padding:5px 0; font-size:14px; font-weight:600;">
+            <i class="fas fa-gift"></i> FESTIVAL OFFER: Use Code 'FEST26' for extra 15% off!
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="festival-hero">
+            <div class="container">
+                <h1>FESTIVAL MEGA MELA</h1>
+                <p>Celebrate the joy of gifting with the biggest discounts of the year. Unbeatable combos, exclusive
+                    launches, and magical offers.</p>
+                <button class="btn btn-primary"
+                    style="background:#FFD700; color:#1a0033; font-weight:700; border:none; padding:15px 40px; font-size:18px;"
+                    onclick="document.getElementById('combos').scrollIntoView({behavior:'smooth'})">Shop Deals
+                    Now</button>
+            </div>
+        </section>
+
+        <!-- COMBO DEALS -->
+        <section class="section" id="combos">
+            <div class="container combo-deals">
+                <div class="combo-grid">
+
+                    <!-- Combo 1 -->
+                    <div class="combo-card">
+                        <div class="combo-badge">Save Rs. 3,000</div>
+                        <div class="combo-img-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=300">
+                            <img
+                                src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=300">
+                        </div>
+                        <div class="combo-info">
+                            <h3>Ultimate Tech Bundle</h3>
+                            <p style="font-size:14px; color:var(--gray-dark); margin-bottom:15px;">Samsung S23 + Sony
+                                Noise Cancelling Headphones</p>
+                            <div class="combo-price">
+                                <span class="current">Rs. 74,999</span>
+                                <span class="old">Rs. 77,999</span>
+                            </div>
+                            <button class="btn btn-primary btn-block"
+                                onclick="window.showToast('Combo added to cart!','success')"><i
+                                    class="fas fa-cart-plus"></i> Add Combo to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Combo 2 -->
+                    <div class="combo-card">
+                        <div class="combo-badge">Save 40%</div>
+                        <div class="combo-img-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=300">
+                            <img
+                                src="https://images.unsplash.com/photo-1627384113743-6bd5a479fffd?auto=format&fit=crop&w=300">
+                        </div>
+                        <div class="combo-info">
+                            <h3>Festive Glow Kit</h3>
+                            <p style="font-size:14px; color:var(--gray-dark); margin-bottom:15px;">Lakme Absolute Makeup
+                                Set + Lakme Cleanser</p>
+                            <div class="combo-price">
+                                <span class="current">Rs. 1,499</span>
+                                <span class="old">Rs. 2,499</span>
+                            </div>
+                            <button class="btn btn-primary btn-block"
+                                onclick="window.showToast('Combo added to cart!','success')"><i
+                                    class="fas fa-cart-plus"></i> Add Combo to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Combo 3 -->
+                    <div class="combo-card">
+                        <div class="combo-badge">Must Buy</div>
+                        <div class="combo-img-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300">
+                            <img
+                                src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=300">
+                        </div>
+                        <div class="combo-info">
+                            <h3>Fitness Starter Pack</h3>
+                            <p style="font-size:14px; color:var(--gray-dark); margin-bottom:15px;">Nike Air Max + Nike
+                                Gym Duffle Bag</p>
+                            <div class="combo-price">
+                                <span class="current">Rs. 5,999</span>
+                                <span class="old">Rs. 6,998</span>
+                            </div>
+                            <button class="btn btn-primary btn-block"
+                                onclick="window.showToast('Combo added to cart!','success')"><i
+                                    class="fas fa-cart-plus"></i> Add Combo to Cart</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- GIFT GUIDES -->
+        <section class="gift-guide">
+            <div class="container">
+                <h2 class="section-title text-center">Shop by Gift Recipient</h2>
+                <p class="text-center" style="color:var(--gray-dark); max-width:600px; margin:0 auto;">Not sure what to
+                    buy? Browse our curated gift guides to find the perfect present for your loved ones.</p>
+
+                <div class="gift-categories">
+                    <div class="gift-cat-item" onclick="window.location.href='category.html?cat=Fashion'">
+                        <i class="fas fa-female"></i>
+                        <span>For Her</span>
+                    </div>
+                    <div class="gift-cat-item" onclick="window.location.href='category.html?cat=Electronics'">
+                        <i class="fas fa-male"></i>
+                        <span>For Him</span>
+                    </div>
+                    <div class="gift-cat-item" onclick="window.location.href='category.html?cat=Home'">
+                        <i class="fas fa-home"></i>
+                        <span>For Parents</span>
+                    </div>
+                    <div class="gift-cat-item" onclick="window.location.href='category.html?cat=All'">
+                        <i class="fas fa-child"></i>
+                        <span>For Kids</span>
+                    </div>
+                    <div class="gift-cat-item" onclick="window.location.href='category.html?cat=Electronics'">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>For Geeks</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING ELEMENTS -->
+    <button id="back-to-top" class="floating-btn" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="core.js"></script>
+</body>
+
+</html>

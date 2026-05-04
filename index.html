@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Jo chahiye, woh milega</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="#">Universal<span>Cart</span></a>
+            </div>
+
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" placeholder="Kya dhundh rahe hain? Search for products...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <div class="language-selector">
+                    <button class="lang-btn"><i class="fas fa-globe"></i> English <i class="fas fa-chevron-down text-sm"
+                            style="font-size:10px;"></i></button>
+                    <div class="lang-dropdown">
+                        <a href="#">English</a>
+                        <a href="#">हिन्दी (Hindi)</a>
+                        <a href="#">தமிழ் (Tamil)</a>
+                        <a href="#">తెలుగు (Telugu)</a>
+                        <a href="#">मराठी (Marathi)</a>
+                        <a href="#">ગુજરાતી (Gujarati)</a>
+                        <a href="#">বাংলা (Bengali)</a>
+                        <a href="#">ಕನ್ನಡ (Kannada)</a>
+                        <a href="#">മലയാളം (Malayalam)</a>
+                        <a href="#">ਪੰਜਾਬੀ (Punjabi)</a>
+                    </div>
+                </div>
+
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="container bottom-nav-container">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li class="dropdown">
+                        <a href="category.html">Categories <i class="fas fa-chevron-down"
+                                style="font-size:10px;"></i></a>
+                        <div class="mega-menu">
+                            <a href="category.html"><i class="fas fa-book"></i> Education & Books</a>
+                            <a href="category.html"><i class="fas fa-tshirt"></i> Fashion & Lifestyle</a>
+                            <a href="category.html"><i class="fas fa-mobile-alt"></i> Electronics & Gadgets</a>
+                            <a href="category.html"><i class="fas fa-couch"></i> Home & Kitchen</a>
+                            <a href="category.html"><i class="fas fa-spa"></i> Beauty & Personal Care</a>
+                            <a href="category.html"><i class="fas fa-heartbeat"></i> Health & Medical</a>
+                            <a href="category.html"><i class="fas fa-gift"></i> Special & Seasonal</a>
+                        </div>
+                    </li>
+                    <li><a href="offers.html">Deals</a></li>
+                    <li><a href="seller.html">Sell</a></li>
+                    <li><a href="support.html">Contact</a></li>
+                </ul>
+                <div class="user-actions">
+                    <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge"
+                            id="wishlist-badge">0</span></a>
+                    <a href="checkout.html" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="badge"
+                            id="cart-badge">2</span></a>
+                    <a href="account.html" class="nav-icon"><i class="fas fa-user"></i> Account</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <video id="hero-bg-video" class="hero-bg" autoplay loop muted playsinline style="object-fit: cover;"></video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Apka swagat hai UniversalCart mein</h1>
+            <p>Jo chahiye, woh milega - Sab kuch ek hi jagah</p>
+            <div class="hero-buttons">
+                <a href="category.html" class="btn btn-primary">Shop Abhi</a>
+                <a href="offers.html" class="btn btn-outline">Deals Dekhein</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- CATEGORIES SECTION -->
+        <section id="categories" class="section categories-section">
+            <div class="container">
+                <h2 class="section-title text-center">Shop By Category</h2>
+                <div class="category-grid">
+                    <!-- Education & Books -->
+                    <div class="category-card">
+                        <div class="cat-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>Education & Books</h3>
+                        <p>Padhai-likhai ka samaan</p>
+                    </div>
+                    <!-- Fashion & Lifestyle -->
+                    <div class="category-card">
+                        <div class="cat-icon"><i class="fas fa-tshirt"></i></div>
+                        <h3>Fashion & Lifestyle</h3>
+                        <p>Pehnawa aur shringar</p>
+                    </div>
+                    <!-- Electronics -->
+                    <div class="category-card">
+                        <div class="cat-icon"><i class="fas fa-laptop"></i></div>
+                        <h3>Electronics & Gadgets</h3>
+                        <p>Technology ki duniya</p>
+                    </div>
+                    <!-- Home -->
+                    <div class="category-card">
+                        <div class="cat-icon"><i class="fas fa-home"></i></div>
+                        <h3>Home & Kitchen</h3>
+                        <p>Ghar ki zeenat</p>
+                    </div>
+                    <!-- Beauty -->
+                    <div class="category-card">
+                        <div class="cat-icon"><i class="fas fa-spa"></i></div>
+                        <h3>Beauty & Care</h3>
+                        <p>Khoobsurti ka raaz</p>
+                    </div>
+                    <!-- Medical -->
+                    <div class="category-card">
+                        <div class="cat-icon"><i class="fas fa-stethoscope"></i></div>
+                        <h3>Health & Medical</h3>
+                        <p>Sehat mand zindagi</p>
+                    </div>
+                    <!-- Special -->
+                    <div class="category-card">
+                        <div class="cat-icon"><i class="fas fa-gift"></i></div>
+                        <h3>Special & Seasonal</h3>
+                        <p>Khaas maukon ke liye</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TODAY'S DEALS SECTION -->
+        <section id="deals" class="section bg-light">
+            <div class="container">
+                <div class="deal-header">
+                    <h2 class="section-title">Aaj Ke Khas Deals ⚡</h2>
+                    <div class="countdown">
+                        <i class="fas fa-clock"></i> Deal khatam hone mein: <span id="timer">02:15:30</span>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="deals-product-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <div class="product-badge">50% OFF</div>
+                        <div class="product-actions">
+                            <div class="action-btn" title="Add to Wishlist"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn" title="Quick View"><i class="fas fa-eye"></i></div>
+                        </div>
+                        <a href="product.html?id=fash-shoes">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80"
+                                alt="Nike Shoes" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(1,245)</span>
+                            </div>
+                            <a href="product.html?id=fash-shoes" style="color: inherit;">
+                                <h3 class="product-title">Premium Running Shoes (Red/Black)</h3>
+                            </a>
+                            <div class="product-price">
+                                <span class="current-price">Rs. 1,999</span>
+                                <span class="old-price">Rs. 3,999</span>
+                            </div>
+                            <div class="product-btns">
+                                <button class="btn btn-outline btn-block"><i class="fas fa-cart-plus"></i></button>
+                                <button class="btn btn-primary btn-block">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <div class="product-badge">30% OFF</div>
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                        <a href="product.html?id=elec-smartwatch">
+                            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=300&q=80"
+                                alt="Smartwatch" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="far fa-star"></i> <span>(890)</span>
+                            </div>
+                            <a href="product.html?id=elec-smartwatch" style="color: inherit;">
+                                <h3 class="product-title">Fitness Smartwatch with Heart Rate Monitor</h3>
+                            </a>
+                            <div class="product-price">
+                                <span class="current-price">Rs. 1,499</span>
+                                <span class="old-price">Rs. 2,142</span>
+                            </div>
+                            <div class="product-btns">
+                                <button class="btn btn-outline btn-block"><i class="fas fa-cart-plus"></i></button>
+                                <button class="btn btn-primary btn-block">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <div class="product-badge">40% OFF</div>
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                        <a href="product.html?id=elec-earbuds">
+                            <img src="https://images.unsplash.com/photo-1627384113743-6bd5a479fffd?auto=format&fit=crop&w=300&q=80"
+                                alt="Wireless Earbuds" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i> <span>(3,421)</span>
+                            </div>
+                            <a href="product.html?id=elec-earbuds" style="color: inherit;">
+                                <h3 class="product-title">Pro Wireless Earbuds Extra Bass</h3>
+                            </a>
+                            <div class="product-price">
+                                <span class="current-price">Rs. 1,199</span>
+                                <span class="old-price">Rs. 1,999</span>
+                            </div>
+                            <div class="product-btns">
+                                <button class="btn btn-outline btn-block"><i class="fas fa-cart-plus"></i></button>
+                                <button class="btn btn-primary btn-block">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card">
+                        <div class="product-badge">25% OFF</div>
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=300&q=80"
+                            alt="Headphones" class="product-img">
+                        <div class="product-info">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(512)</span>
+                            </div>
+                            <h3 class="product-title">Studio Over-Ear Headphones</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rs. 2,999</span>
+                                <span class="old-price">Rs. 3,999</span>
+                            </div>
+                            <div class="product-btns">
+                                <button class="btn btn-outline btn-block"><i class="fas fa-cart-plus"></i></button>
+                                <button class="btn btn-primary btn-block">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECOMMENDED FOR YOU -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Aapke Liye Recommendations</h2>
+                <div class="product-grid" id="recommendations-product-grid">
+                    <!-- Reusing product card struture for brevity -->
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80"
+                            alt="Headphone" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">Premium Noise Cancelling Headphones</h3>
+                            <div class="product-price"><span class="current-price">Rs. 4,999</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=300&q=80"
+                            alt="Nike Shoe" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">Air Max Collection (Black)</h3>
+                            <div class="product-price"><span class="current-price">Rs. 3,499</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80"
+                            alt="Watch" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">Classic Analog Watch for Men</h3>
+                            <div class="product-price"><span class="current-price">Rs. 1,299</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1542272604-780c9685b5bf?auto=format&fit=crop&w=300&q=80"
+                            alt="Camera" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">DSLR Camera for Vlogging 4K</h3>
+                            <div class="product-price"><span class="current-price">Rs. 45,999</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRENDING IN YOUR CITY -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Aapke City Mein Trending 🔥</h2>
+                <div class="product-grid" id="trending-product-grid">
+                    <!-- Minimal cards for brevity -->
+                    <div class="product-card">
+                        <a href="product.html?id=beau-perfume">
+                            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=300&q=80"
+                                alt="Perfume" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <a href="product.html?id=beau-perfume" style="color: inherit;">
+                                <h3 class="product-title">Luxury Oud Perfume 100ml</h3>
+                            </a>
+                            <div class="product-price"><span class="current-price">Rs. 899</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1512496015851-a1cbfc38deee?auto=format&fit=crop&w=300&q=80"
+                            alt="Skin Care" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">Organic Face Serum Vit C</h3>
+                            <div class="product-price"><span class="current-price">Rs. 450</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <a href="product.html?id=fash-men-bag">
+                            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=300&q=80"
+                                alt="Bag" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <a href="product.html?id=fash-men-bag" style="color: inherit;">
+                                <h3 class="product-title">Leather Office Bag for Men</h3>
+                            </a>
+                            <div class="product-price"><span class="current-price">Rs. 1,599</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <a href="product.html?id=beau-lipstick">
+                            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=300&q=80"
+                                alt="Lipstick" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <a href="product.html?id=beau-lipstick" style="color: inherit;">
+                                <h3 class="product-title">Matte Lipstick Set of 3</h3>
+                            </a>
+                            <div class="product-price"><span class="current-price">Rs. 499</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FESTIVAL SPECIALS -->
+        <section class="section">
+            <div class="container">
+                <div class="festival-banner">
+                    <div class="festival-content">
+                        <h3>Festival Special Collection ✨</h3>
+                        <p>Tyohaar ki tayyari UniversalCart ke saath. Up to 60% Off!</p>
+                        <br>
+                        <button class="btn btn-outline" style="border-color: #fff; color: #fff;">Shop Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOP RATED PRODUCTS -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Customers Ke Favorites ⭐</h2>
+                <div class="product-grid" id="favorites-product-grid">
+                    <!-- 4 top rated products -->
+                    <div class="product-card">
+                        <a href="product.html?id=elec-laptop">
+                            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=300&q=80"
+                                alt="Laptop" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>(5.0)</span>
+                            </div>
+                            <a href="product.html?id=elec-laptop" style="color: inherit;">
+                                <h3 class="product-title">Pro Creator Laptop 16GB RAM</h3>
+                            </a>
+                            <div class="product-price"><span class="current-price">Rs. 65,990</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <a href="product.html?id=elec-smartphone">
+                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=300&q=80"
+                                alt="Phone" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star-half-alt"></i> <span>(4.8)</span></div>
+                            <a href="product.html?id=elec-smartphone" style="color: inherit;">
+                                <h3 class="product-title">Ultra Smartphone 5G</h3>
+                            </a>
+                            <div class="product-price"><span class="current-price">Rs. 29,999</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <a href="product.html?id=elec-camera">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=300&q=80"
+                                alt="Camera" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>(4.9)</span>
+                            </div>
+                            <a href="product.html?id=elec-camera" style="color: inherit;">
+                                <h3 class="product-title">Professional DSLR Camera</h3>
+                            </a>
+                            <div class="product-price"><span class="current-price">Rs. 1,45,000</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <a href="product.html?id=elec-headphones-nc">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80"
+                                alt="Headphones" class="product-img">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star-half-alt"></i> <span>(4.7)</span></div>
+                            <a href="product.html?id=elec-headphones-nc" style="color: inherit;">
+                                <h3 class="product-title">Noise Cancelling Headphones</h3>
+                            </a>
+                            <div class="product-price"><span class="current-price">Rs. 4,500</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button><button
+                                    class="btn btn-primary btn-block">Buy Now</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VOCAL FOR LOCAL -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Desi Cheezein, Dil Se 🇮🇳</h2>
+                <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=300&q=80"
+                            alt="Handicraft" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">Handcrafted Clay Pots Set</h3>
+                            <div class="product-price"><span class="current-price">Rs. 850</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1604085420376-7e5dece54013?auto=format&fit=crop&w=300&q=80"
+                            alt="Handloom" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">Pure Cotton Handloom Saree</h3>
+                            <div class="product-price"><span class="current-price">Rs. 2,499</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1615486171448-4fd0ebcb4bfc?auto=format&fit=crop&w=300&q=80"
+                            alt="Organic" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">Organic Bamboo Products Bundle</h3>
+                            <div class="product-price"><span class="current-price">Rs. 1,150</span></div>
+                            <div class="product-btns"><button class="btn btn-outline btn-block"><i
+                                        class="fas fa-cart-plus"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2 class="section-title text-center">Bacchi Ka Promise - Why Choose Us?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-truck feature-icon"></i>
+                        <h4>Free Delivery</h4>
+                        <p>Orders above Rs. 499</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-undo feature-icon"></i>
+                        <h4>7 Days Return</h4>
+                        <p>No questions asked policy</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-money-bill-wave feature-icon"></i>
+                        <h4>COD Available</h4>
+                        <p>Cash on delivery on all items</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <h4>Secure Payment</h4>
+                        <p>100% safe checkout</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-check-circle feature-icon"></i>
+                        <h4>Genuine Products</h4>
+                        <p>Quality guaranteed</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-headset feature-icon"></i>
+                        <h4>24/7 Support</h4>
+                        <p>Customer service anytime</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="section newsletter-section">
+            <div class="container text-center">
+                <h2 class="section-title" style="color:#fff;">Latest Deals Paane Ke Liye Subscribe Karein</h2>
+                <p style="color:#f1f1f1; margin-bottom: 30px;">Har week naye offers sidha aapke inbox mein</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <div class="logo">
+                    <a href="index.html" style="color: #fff;">Universal<span>Cart</span></a>
+                </div>
+                <p class="footer-desc">UniversalCart - India ka apna shopping platform. Har kisi ke liye, har cheez ke
+                    liye. Jo chahiye, woh milega.</p>
+                <div class="social-icons">
+                    <a href="javascript:void(0)"><i class="fab fa-facebook-f"></i></a>
+                    <a href="javascript:void(0)"><i class="fab fa-instagram"></i></a>
+                    <a href="javascript:void(0)"><i class="fab fa-twitter"></i></a>
+                    <a href="javascript:void(0)"><i class="fab fa-youtube"></i></a>
+                    <a href="javascript:void(0)"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="support.html#about">About Us</a></li>
+                    <li><a href="support.html">Contact Us</a></li>
+                    <li><a href="support.html#careers">Careers</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="seller.html">Sell With Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="support.html">Help Center</a></li>
+                    <li><a href="support.html">Returns & Refunds</a></li>
+                    <li><a href="account.html">Track Order</a></li>
+                    <li><a href="support.html">Payment Options</a></li>
+                    <li><a href="support.html">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Download App</h4>
+                <p>App Download Karein aur payein Rs. 100 off on first order</p>
+                <div class="app-badges">
+                    <button class="btn btn-outline"
+                        style="border-color:var(--gray-dark); color:var(--white); margin-bottom:10px; width:100%;"><i
+                            class="fab fa-google-play"></i> Google Play</button>
+                    <button class="btn btn-outline"
+                        style="border-color:var(--gray-dark); color:var(--white); width:100%;"><i
+                            class="fab fa-apple"></i> App Store</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 UniversalCart. All rights reserved. Made with ❤️ in India.</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ELEMENTS -->
+    <button id="back-to-top" class="floating-btn" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
+    <button id="live-chat" class="floating-btn chat-btn" aria-label="Live Chat"><i
+            class="fas fa-comment-dots"></i></button>
+    <script src="data.js"></script>
+    <script src="core.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

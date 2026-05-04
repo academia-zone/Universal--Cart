@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Offers & Deals</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">Universal<span>Cart</span></a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="container bottom-nav-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="category.html">Categories</a></li>
+                    <li><a href="offers.html" class="active">Deals</a></li>
+                </ul>
+                <div class="user-actions">
+                    <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge"
+                            id="wishlist-badge">0</span></a>
+                    <a href="checkout.html" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="badge"
+                            id="cart-badge">0</span></a>
+                    <a href="account.html" class="nav-icon"><i class="fas fa-user"></i> Account</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- MEGA SALE BANNER -->
+        <section class="offers-hero">
+            <div class="container">
+                <h1>Mega Sale - Up to 80% Off</h1>
+                <p>Limited time deals on your favorite brands</p>
+                <div class="hero-timer" id="mega-timer">
+                    <div class="time-box"><span class="num" id="t-days">02</span><span class="label">Days</span></div>
+                    <div class="time-box"><span class="num" id="t-hours">15</span><span class="label">Hrs</span></div>
+                    <div class="time-box"><span class="num" id="t-mins">30</span><span class="label">Mins</span></div>
+                    <div class="time-box"><span class="num" id="t-secs">45</span><span class="label">Secs</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <!-- TABS -->
+                <div class="offer-tabs">
+                    <button class="offer-tab-btn active" onclick="switchOfferTab('flash', this)"><i
+                            class="fas fa-bolt"></i> Flash Deals</button>
+                    <button class="offer-tab-btn" onclick="switchOfferTab('bank', this)"><i
+                            class="fas fa-university"></i> Bank Offers</button>
+                    <button class="offer-tab-btn" onclick="switchOfferTab('coupons', this)"><i
+                            class="fas fa-ticket-alt"></i> Coupons</button>
+                </div>
+
+                <!-- FLASH DEALS -->
+                <div id="tab-flash" class="offer-tab-content">
+                    <div class="flash-sale-banner">
+                        <h2><i class="fas fa-bolt"></i> Flash Deals</h2>
+                        <div>Ends in: <strong style="color:var(--primary); font-size:24px;">02:30:45</strong></div>
+                    </div>
+
+                    <div class="product-grid" id="flash-grid">
+                        <!-- JS injected high discount products -->
+                    </div>
+                </div>
+
+                <!-- BANK OFFERS -->
+                <div id="tab-bank" class="offer-tab-content" style="display:none;">
+                    <h2 class="section-title text-center mb-5">Exclusive Cards & Bank Offers</h2>
+                    <div class="bank-offers-grid">
+
+                        <div class="bank-card hdfc">
+                            <div><i class="far fa-credit-card mb-3" style="font-size:30px"></i></div>
+                            <h3>10% Instant Discount</h3>
+                            <p>On HDFC Bank Credit Cards & EMI Transactions.</p>
+                            <div style="font-size:12px; opacity:0.8;">Min. purchase: Rs. 5,000 | Max discount: Rs. 2,000
+                            </div>
+                        </div>
+
+                        <div class="bank-card icici">
+                            <div><i class="far fa-credit-card mb-3" style="font-size:30px"></i></div>
+                            <h3>Flat Rs. 500 Cashback</h3>
+                            <p>On ICICI Bank Debit Cards on Fashion.</p>
+                            <div style="font-size:12px; opacity:0.8;">Min. purchase: Rs. 2,500 | Valid till 31st Mar
+                            </div>
+                        </div>
+
+                        <div class="bank-card axis">
+                            <div><i class="far fa-credit-card mb-3" style="font-size:30px"></i></div>
+                            <h3>No Cost EMI</h3>
+                            <p>Up to 6 months No Cost EMI on Axis Bank.</p>
+                            <div style="font-size:12px; opacity:0.8;">Applicable on Electronics & Appliances</div>
+                        </div>
+
+                        <div class="bank-card" style="background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%);">
+                            <div><i class="fas fa-mobile-alt mb-3" style="font-size:30px"></i></div>
+                            <h3>Up to Rs. 250 Off</h3>
+                            <p>On Paytm Wallet & Postpaid transactions.</p>
+                            <div style="font-size:12px; opacity:0.8;">Min. purchase: Rs. 999 | Applicable once per user
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- COUPONS -->
+                <div id="tab-coupons" class="offer-tab-content" style="display:none;">
+                    <h2 class="section-title text-center mb-5">Coupons & Promo Codes</h2>
+                    <div class="coupon-grid">
+
+                        <div class="coupon-card">
+                            <div>
+                                <div class="coupon-code">SAVE10</div>
+                                <div class="coupon-desc">Flat 10% Off on Electronics</div>
+                                <div style="font-size:12px; margin-top:5px; color:var(--primary)">Expires in 3 days
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" onclick="copyCoupon('SAVE10')">Copy</button>
+                        </div>
+
+                        <div class="coupon-card">
+                            <div>
+                                <div class="coupon-code">WELCOME50</div>
+                                <div class="coupon-desc">Flat Rs. 500 Off for New Users</div>
+                                <div style="font-size:12px; margin-top:5px; color:var(--primary)">Applicable on 1st
+                                    Order</div>
+                            </div>
+                            <button class="btn btn-outline" onclick="copyCoupon('WELCOME50')">Copy</button>
+                        </div>
+
+                        <div class="coupon-card">
+                            <div>
+                                <div class="coupon-code">FREEDEL</div>
+                                <div class="coupon-desc">Free Delivery across India</div>
+                                <div style="font-size:12px; margin-top:5px; color:var(--primary)">Min. cart value: Rs.
+                                    499
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" onclick="copyCoupon('FREEDEL')">Copy</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING ELEMENTS -->
+    <button id="back-to-top" class="floating-btn" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="core.js"></script>
+    <script src="offers.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniversalCart - Checkout</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">Universal<span>Cart</span></a>
+            </div>
+
+            <div class="search-container">
+                <form id="search-form" class="search-bar">
+                    <input type="text" id="search-input" placeholder="Kya dhundh rahe hain? Search for products..."
+                        required>
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+
+            <div class="nav-actions">
+                <div class="language-selector">
+                    <button class="lang-btn"><i class="fas fa-globe"></i> English <i class="fas fa-chevron-down text-sm"
+                            style="font-size:10px;"></i></button>
+                </div>
+
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section checkout-section">
+            <div class="container">
+                <!-- Checkout Steps Tracker -->
+                <div class="checkout-steps">
+                    <div class="step-item active" id="step-indicator-1">
+                        <div class="step-num">1</div>
+                        <div>Cart Review</div>
+                    </div>
+                    <div class="step-item" id="step-indicator-2">
+                        <div class="step-num">2</div>
+                        <div>Delivery</div>
+                    </div>
+                    <div class="step-item" id="step-indicator-3">
+                        <div class="step-num">3</div>
+                        <div>Payment</div>
+                    </div>
+                </div>
+
+                <div class="checkout-grid">
+                    <!-- Left Column: Dynamic Content based on Step -->
+                    <div class="checkout-content" id="checkout-main-area">
+                        <!-- Step 1 gets injected here -->
+                    </div>
+
+                    <!-- Right Column: Order Summary -->
+                    <div class="checkout-summary">
+                        <div class="summary-card">
+                            <h3>Order Summary</h3>
+                            <div class="summary-row">
+                                <span>Item(s) Subtotal (<span id="summary-qty">0</span>)</span>
+                                <span>Rs. <span id="summary-subtotal">0</span></span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Delivery Charges</span>
+                                <span><span id="summary-delivery" style="color:var(--accent)">Free</span></span>
+                            </div>
+                            <div class="summary-row" id="discount-row" style="display:none; color:var(--accent);">
+                                <span>Discount</span>
+                                <span>- Rs. <span id="summary-discount">0</span></span>
+                            </div>
+
+                            <div class="coupon-box" id="coupon-area">
+                                <input type="text" id="coupon-code" placeholder="Enter SAVE10">
+                                <button onclick="applyCoupon()">Apply</button>
+                            </div>
+
+                            <div class="summary-row total">
+                                <span>Grand Total</span>
+                                <span>Rs. <span id="summary-total">0</span></span>
+                            </div>
+
+                            <!-- Dynamic Next Button based on step -->
+                            <button class="btn btn-primary btn-block mt-4" style="height:50px; font-size:18px;"
+                                id="checkout-next-btn" onclick="nextStep()"><i class="fas fa-arrow-right"></i> Proceed
+                                to Delivery</button>
+                            <button class="btn btn-outline btn-block mt-3" style="height:50px; font-size:16px;"
+                                id="continue-shop-btn" onclick="window.location.href='index.html'">Continue
+                                Shopping</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING ELEMENTS -->
+    <button id="back-to-top" class="floating-btn" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="core.js"></script>
+    <script src="checkout.js"></script>
+</body>
+
+</html>
